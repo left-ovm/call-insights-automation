@@ -1,0 +1,39 @@
+{
+  "name": "Call Insights → Telegram (demo)",
+  "nodes": [
+    {
+      "parameters": {"path": "call-insights-demo", "httpMethod": "POST", "responseMode": "lastNode"},
+      "id": "webhook",
+      "name": "Receive analysis JSON",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [260, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const a = $json;\nreturn [{ json: { text: `📞 ${a.source_filename}\\n${a.summary.headline}\\nЯзык: ${a.language}; сегментов: ${a.metrics.segments_count}; длительность: ${a.metrics.duration_seconds} сек.\\n\\n${a.summary.preview}` } }];"
+      },
+      "id": "format",
+      "name": "Format Telegram report",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {"chatId": "={{ $env.TELEGRAM_CHAT_ID }}", "text": "={{ $json.text }}"},
+      "id": "telegram",
+      "name": "Send Telegram message",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [740, 300],
+      "credentials": {"telegramApi": {"id": "REPLACE_IN_N8N", "name": "Telegram account"}}
+    }
+  ],
+  "connections": {
+    "Receive analysis JSON": {"main": [[{"node": "Format Telegram report", "type": "main", "index": 0}]]},
+    "Format Telegram report": {"main": [[{"node": "Send Telegram message", "type": "main", "index": 0}]]}
+  },
+  "active": false,
+  "settings": {"executionOrder": "v1"}
+}
+

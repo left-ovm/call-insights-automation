@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-label="Call Insights Automation architecture">
+  <style>text{font-family:Arial,sans-serif;fill:#102a43}.box{fill:#f7fafc;stroke:#2b6cb0;stroke-width:2}.sub{font-size:18px;fill:#486581}.title{font-size:23px;font-weight:700}.arrow{stroke:#627d98;stroke-width:3;marker-end:url(#arrow)}</style>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#627d98"/></marker></defs>
+  <rect x="40" y="105" width="225" height="125" rx="14" class="box"/><text x="152" y="155" text-anchor="middle" class="title">Тестовое аудио</text><text x="152" y="188" text-anchor="middle" class="sub">WAV / MP3 / M4A</text>
+  <line x1="270" y1="168" x2="420" y2="168" class="arrow"/>
+  <rect x="430" y="82" width="300" height="172" rx="14" class="box"/><text x="580" y="130" text-anchor="middle" class="title">FastAPI</text><text x="580" y="165" text-anchor="middle" class="sub">faster-whisper + VAD</text><text x="580" y="197" text-anchor="middle" class="sub">структурированный JSON</text><text x="580" y="229" text-anchor="middle" class="sub">валидация Pydantic</text>
+  <line x1="735" y1="168" x2="885" y2="168" class="arrow"/>
+  <rect x="895" y="105" width="265" height="125" rx="14" class="box"/><text x="1027" y="155" text-anchor="middle" class="title">n8n workflow</text><text x="1027" y="188" text-anchor="middle" class="sub">сводка → Telegram</text>
+</svg>
+
